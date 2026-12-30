@@ -81,9 +81,11 @@ erDiagram
 - 同じUserが同じLeagueに重複して参加することはできない。
 - 1つのLeagueは複数のGameを持つ。Gameは必ず1つのLeagueに属する。
 - Game Participationは、対局に参加するLeague Membershipを参照する。これにより、対局参加者が当該リーグの参加者であることを表す。
+- **Game Participationが参照するGameとLeague Membershipは、同じLeagueに属していなければならない。** つまり、対局の所属Leagueと参加者の所属Leagueは一致する。
 - 1つのGameには4件のGame Participationが必要であり、同じリーグ参加者を重複して登録できない。
 - Game Resultは、確定した対局結果を表す。1つのGameに対して存在するGame Resultは最大1件とする。
 - Game Result Detailは参加者ごとの結果を表す。Game Resultが確定している場合、4件のGame Result Detailを持つ。
+- **Game Result Detailが参照するGame ResultとGame Participationは、同じGameに属していなければならない。** つまり、結果の対象となる対局と、点数を記録する参加者の対局は一致する。
 - 1つのGame Participationに対応するGame Result Detailは最大1件とする。
 - Game Result Detailのfinal_scoreの合計は100,000点でなければならない。rankとpointsは最終点数および初期ルールに基づいて算出する。
 - 結果を修正・再確定する場合は、同じ対局の有効な結果を更新するものとし、修正前後の結果を別々の有効結果として集計しない。
